@@ -1,7 +1,4 @@
-
-
 import axios from 'axios';
-
 import { useNavigate } from 'react-router-dom'
 import { useState,useEffect } from "react"
 import { useParams } from "react-router-dom"
@@ -15,17 +12,18 @@ export default function Edit1(){
 
 
   const {id} =useParams();
-
+  
+  const navigate=useNavigate();
 
   useEffect(() => {
-    axios.get(`http://localhost:7000/api/users/${id}`).then((response) =>
+    axios.get(`http://localhost:9000/api/users/edit/${id}`).then((response) =>
     {
      
       setFirstname(response.data.firstname);
       setEmail(response.data.email);
       setPassword(response.data.password);   
     
-
+ 
 
     
 
@@ -43,7 +41,6 @@ export default function Edit1(){
 
 
 
- const Navigate=useNavigate();
 async function handlesubmitupdate(event){
 
   event.preventDefault();
@@ -57,19 +54,21 @@ async function handlesubmitupdate(event){
   if(!firstname || !email || !password){
   
   alert("fields required");
-  Navigate('/');
+  
 
      }
       
+   else{
+
+
+  try{
+    const response=axios.put(`http://localhost:9000/api/users/edit0/${id}`,data);
+    navigate('/')
+   } catch(error){
+       console.log(error.response.data);
+     }
    
-     axios.put(`http://localhost:7000/api/users/${id}`,data).then(() => {
-      Navigate('/');
-
-
-  }).catch((error) => {
-      console.log(error);
-  });
-
+    } 
 
 }
 

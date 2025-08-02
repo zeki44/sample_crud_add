@@ -7,7 +7,7 @@ export default function Deleteuser1(){
 
   const Navigate=useNavigate();
   const handeldelete = () =>  {
-    axios.delete(`https://new-repo-h35k.onrender.com/api/users/${id}`).then(() =>{
+    axios.delete(`http://localhost:9000/api/users/${id}`).then(() =>{
       alert("user deleted");
       Navigate('/');
     })

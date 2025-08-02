@@ -8,9 +8,11 @@ export default function Show1(){
 
 
   useEffect(() => {
-    axios.get(`http://localhost:7000/api/users/${id}`).then((response) =>
+    axios.get(`http://localhost:9000/api/users/show/${id}`).then((result) =>
     {
-      setuser(response.data);
+      setuser(result.data);
+      console.log("mmmmm")
+      console.log(result.data);
     
     }).catch((error) =>{
       console.log(error);

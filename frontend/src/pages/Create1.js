@@ -29,19 +29,19 @@ async function handlesubmit(event){
   if(!firstname || !email || !password){
   
   alert("fields required");
-  Navigate('/');
-
+  Navigate('/create');
      }
-      console.log(data);
-   
-     axios.post("https://new-repo-h35k.onrender.com/api/users",data).then(() => {
+   else{ 
+   try{
+     const response=axios.post("http://localhost:9000/api/users",data);
+    
       Navigate('/');
 
 
-  }).catch((error) => {
-      console.log(error);
-  });
-
+  }catch(error)  {
+      console.log(error.response.data);
+  };
+   }
 
 }
 
